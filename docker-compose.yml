@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      FACILITY_JWT_SECRET: ${FACILITY_JWT_SECRET:-local-compose-demo-secret-change-me}
+    volumes:
+      - facility_data:/data
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+volumes:
+  facility_data:
